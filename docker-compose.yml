@@ -4,32 +4,46 @@ services:
   prometheus:
     image: prom/prometheus
     container_name: prometheus
+    restart: always
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-      - ./alert.rules.yml:/etc/prometheus/alert.rules.yml
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alert.rules.yml:/etc/prometheus/alert.rules.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
     ports:
       - "9090:9090"
 
   alertmanager:
     image: prom/alertmanager
     container_name: alertmanager
+    restart: always
     volumes:
-      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
     ports:
       - "9093:9093"
 
   node-exporter:
     image: prom/node-exporter
     container_name: node-exporter
+    restart: always
     ports:
       - "9100:9100"
 
   grafana:
      image: grafana/grafana
      container_name: grafana
+     restart: always
+     environment:
+       - GF_SECURITY_ADMIN_USER=admin
+       - GF_SECURTY_ADMIN_PASSWORD=admin
      ports:
        - "3001:3000"
      volumes:
        - grafana_data:/var/lib/grafana
+       - ./grafana/provisioning:/etc/grafana/provisioning
+       - ./grafana/dashboards:/var/lib/grafana/dashboards
+
 volumes:
   grafana_data:
+  prometheus_data:

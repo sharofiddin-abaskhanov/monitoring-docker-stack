@@ -1,0 +1,10 @@
+groups:
+  - name: test-alert
+    rules:
+      - alert: AlwaysFiring
+        expr: up == 0
+        for: 5s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TEST ALERT WORKING"

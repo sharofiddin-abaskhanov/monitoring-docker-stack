@@ -1,139 +1,35 @@
-# 🚀 DevOps Monitoring Stack (Docker Compose)
+# Monitoring Stack (Prometheus + Alertmanager + Grafana)
 
-This project demonstrates a complete monitoring system using **Prometheus, Node Exporter, Alertmanager, and Grafana**, all orchestrated with **Docker Compose**.
+## 📌 Overview
 
-It is designed to simulate a real-world DevOps monitoring setup with alerting and visualization.
-
----
-
-## 📌 Stack Components
-
-* **Prometheus** – Metrics collection and storage
-* **Node Exporter** – System metrics (CPU, RAM, Disk)
-* **Alertmanager** – Alert handling and routing
-* **Grafana** – Visualization and dashboards
-* **Telegram Bot** – Alert notifications
-
----
+This project implements a full monitoring pipeline with alerting and Telegram notifications.
 
 ## 🧱 Architecture
 
-```
 Node Exporter → Prometheus → Alertmanager → Telegram
-                           ↓
-                        Grafana
-```
+Grafana → Visualization
 
----
+## 🚨 Features
 
-## 📂 Project Structure
+* Host monitoring (CPU, RAM, uptime)
+* Alerting system (InstanceDown)
+* Telegram integration
+* Alert lifecycle: pending → firing → resolved
 
-```
-.
-├── docker-compose.yml
-├── prometheus.yml
-├── alert.rules.yml
-├── alertmanager.yml
-├── screenshots/
-│   ├── grafana-dashboard.png
-│   └── telegram-alert.png
-└── README.md
-```
+## 🧪 Testing
 
----
+* Simulated failure by stopping node-exporter
+* Verified alert delivery to Telegram
+* Verified recovery (resolved alerts)
 
-## ⚙️ How to Run
-
-### 1. Clone repository
-
-```bash
-git clone git@github.com:sharofiddin-abaskhanov/monitoring-docker-stack.git
-cd monitoring-docker-stack
-```
-
-### 2. Start services
+## 🚀 Run
 
 ```bash
 docker-compose up -d
 ```
 
-### 3. Check containers
+## 📊 Access
 
-```bash
-docker ps
-```
-
----
-
-## 🌐 Access Services
-
-| Service       | URL                   |
-| ------------- | --------------------- |
-| Grafana       | http://localhost:3000 |
-| Prometheus    | http://localhost:9090 |
-| Alertmanager  | http://localhost:9093 |
-| Node Exporter | http://localhost:9100 |
-
----
-
-## 🔐 Grafana Login
-
-```
-Username: admin
-Password: admin
-```
-
----
-
-## 📊 Features
-
-* Real-time system monitoring
-* Custom alert rules
-* Telegram alert integration
-* Containerized deployment
-* Easy scalability via Docker Compose
-
----
-
-## 📸 Screenshots
-
-### Grafana Dashboard
-
-![Grafana](screenshots/grafana-dashboard.png)
-
-### Telegram Alerts
-
-![Telegram](screenshots/telegram-alert.png)
-
----
-
-## 🚧 Future Improvements
-
-* Add `.env` support
-* Add persistent volumes for Prometheus
-* Add Grafana provisioning
-* Add CI/CD pipeline (GitHub Actions)
-* Improve security (auth, secrets)
-
----
-
-## 🧠 What I Learned
-
-* Monitoring stack architecture
-* Prometheus configuration (scrape + rules)
-* Alertmanager routing
-* Docker Compose orchestration
-* Service-to-service networking
-* DevOps project structuring
-
----
-
-## 👨‍💻 Author
-
-**Sharofiddin Abaskhanov**
-
----
-
-## ⭐️ If you like this project
-
-Give it a star on GitHub ⭐
+* Prometheus: http://localhost:9090
+* Grafana: http://localhost:3000
+* Alertmanager: http://localhost:9093
